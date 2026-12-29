@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>「行けたら行く」を、信じた人がいる。</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffd23f;--ink:#17161c;--b:#2742d6;--r:#e5432d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--ink);font:500 16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:800;line-height:1.3;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+main{max-width:480px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.main{background:var(--ink);color:#fff;border:0;border-radius:999px;font-weight:900;font-size:18px;min-height:56px;padding:12px 28px;width:100%}
+</style></head><body><main>
+<style>
+#start,#end{padding:28px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px}
+#start h1{font-size:clamp(27px,8.9vw,42px);text-indent:-.5em;white-space:nowrap}
+#start .demo{display:grid;gap:10px}
+.lead{margin:0;font-weight:700;font-size:17px}
+.fine{font-size:13px;margin:0;opacity:.75}
+</style>
+<section id="start">
+  <div class="demo" aria-hidden="true"><div class="b me">行けたら行く！</div><div class="ok me">AI翻訳　正確さ 100%</div><div class="b me">I’ll come if I can!</div><div class="b">Great! I’ll save you a seat! 🥳</div></div>
+  <h1>「行けたら行く」を、<br>信じた人がいる。</h1>
+  <p class="lead">5人の友だちと、5つの会話。<br>翻訳は、ぜんぶ正解です。<br>返事は、あなたが選んでください。</p>
+  <button class="main" id="go">話してみる</button>
+  <p class="fine">コンテスト応募用の試作です。大学の公式ページではありません。</p>
+</section>
+<style>
+#play{flex:1;display:flex;flex-direction:column;background:#fff}
+header{position:sticky;top:0;background:var(--y);padding:12px 18px;display:flex;align-items:center;gap:12px;z-index:2}
+header svg{width:44px;height:44px;flex:none}
+header b{display:block;font-weight:900;line-height:1.3}header div span{font-size:13px}#face{display:flex}
+#dots{margin-left:auto;font-weight:900;font-size:14px;white-space:nowrap}
+#log{padding:18px;display:grid;gap:10px;align-content:start;flex:1}
+.b{justify-self:start;max-width:84%;background:#eceaf3;border-radius:20px 20px 20px 5px;padding:11px 16px;font-size:17px;font-weight:700;line-height:1.5;animation:up .3s both}
+.demo .b:not(.me){background:#fff}
+.b.mad{background:#ffe3dd;box-shadow:inset 0 0 0 2px var(--r);animation:up .3s both,shake .35s .25s}
+#face.mad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.b.me{justify-self:end;background:var(--b);color:#fff;border-radius:20px 20px 5px 20px}
+.ok{justify-self:start;font-size:13px;font-weight:700;color:#57545f;animation:up .3s both}
+.ok.me{justify-self:end}.ok::before{content:"✓ ";color:var(--b)}
+.demo .ok{color:var(--ink)}
+.sit{justify-self:center;text-align:center;font-size:14px;font-weight:700;max-width:92%;margin:0 0 4px;animation:up .3s both}
+.time{justify-self:center;background:var(--ink);color:#fff;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700;animation:up .3s both}
+.why{border-top:3px solid var(--ink);margin-top:10px;padding-top:14px;animation:up .4s both}
+.why h2{font-size:25px}.why p{margin:8px 0 0}
+.why .m{display:flex;align-items:center;gap:10px;font-weight:900;font-size:14px;margin-top:14px}
+.bar{flex:1;height:14px;background:#eceaf3;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--r);border-radius:9px;transition:width .7s}
+#ans{position:sticky;bottom:0;background:#fff;border-top:1px solid #dcd9e6;padding:14px 18px 18px;display:grid;gap:9px}
+#ans p{margin:0;font-size:13px;font-weight:700}
+.c{background:#fff;border:2px solid var(--b);border-radius:16px;min-height:48px;padding:9px 15px;text-align:left;font-weight:700;line-height:1.45}
+.c:hover{background:#eef0ff}
+@keyframes up{from{opacity:0;transform:translateY(9px)}}
+</style>
+<section id="play" hidden>
+  <header><span id="face"></span><div><b id="who"></b><span id="where"></span></div><div id="dots"></div></header>
+  <div id="log" aria-live="polite"></div><div id="ans"></div>
+</section>
+<style>
+#end h1{font-size:clamp(32px,9.6vw,44px)}
+.score{display:grid;gap:18px}
+.score div{display:grid;grid-template-columns:1fr auto;align-items:end;font-weight:900}
+.score strong{font-size:52px;line-height:1;font-weight:900}
+.score .bar{grid-column:1/-1;background:#fff;height:20px;margin-top:8px}.score .t i{background:var(--b)}
+.again{background:none;border:2px solid var(--ink);border-radius:999px;min-height:52px;font-weight:900;width:100%}
+</style>
+<section id="end" hidden>
+  <div class="score"><div><span>翻訳の正確さ</span><strong>100%</strong><span class="bar t"><i style="width:100%"></i></span></div>
+  <div><span>わかりあえた度</span><strong id="pc"></strong><span class="bar"><i id="pb"></i></span></div></div>
+  <p class="lead" id="angry"></p><h1 id="last"></h1><p class="lead" id="sub"></p>
+  <p class="lead">AIが訳せる時代に、ことばを学ぶ。<br>京都外国語大学</p>
+  <button class="again" id="re">もういちど話す</button>
+  <p class="fine">コンテスト応募用の試作です。大学の公式ページではありません。ことばの受け取り方には、人や地域による違いがあります。</p>
+</section>
+</main>
+<script>{
+const Q=[
+{who:'ディエゴ',where:'メキシコ',short:1,skin:'#c98b5e',hair:'#2b1b14',sit:'レストランで待ち合わせ。もう時間です。',me:['もう着く？'],o:'¡Ahorita llego!',t:'今すぐ着くよ！',
+ c:[['じゃあ、2人分の料理を頼んでおくね！',0,[['time','40分後'],['me','料理、来たよ'],['time','1時間半後'],['me','2人分、食べたよ'],['b','今すぐ着くよ！']]],
+ ['近くを散歩してるね。着いたら電話して！',20,[['time','50分後'],['b','着いた！ どこ？'],['me','ちょうど、いい店を見つけたところ']]],
+ ['今すぐって言ったよね？ うそつき！',2,[['mad','うそ？'],['mad','急いでるから、今すぐって言ったのに'],['b','……ケーキ、買ってたんだけどな'],['time','ケーキは、1人分だけ出てきた']]],
+ ['今すぐって、何時何分？',8,[['b','今すぐは、今すぐだよ！'],['time','50分後'],['b','ほら、今すぐ着いた！']]]],
+ h:'「今すぐ」は、広い。',w:'ahorita は、辞書では「今すぐ」。でもメキシコでは、5分後のことも、数時間後のこともあります。急がせず、角も立てない、やわらかい返事です。'},
+{who:'ジユ',where:'韓国',skin:'#f0c6a2',hair:'#1d1a22',sit:'昼休み。ジユに会うのは、今日3回目です。',me:[],o:'밥 먹었어?',t:'ごはん食べた？',
+ c:[['え、おごってくれるの？',5,[['b','えっ'],['b','……えっと、いいよ？'],['time','ジユの財布が軽くなった']]],
+ ['食べたよ！ ジユは？',20,[['b','食べた！ 今日も元気そうだね'],['me','ジユもね']]],
+ ['また？ 朝も同じこと聞いたよね',0,[['mad','……心配してるだけなのに'],['mad','もう聞かない'],['time','翌日、本当に聞かれなくなった'],['me','（ちょっと、さみしい）']]],
+ ['まだ！ じゃあ今から行こう！',10,[['b','今から？'],['b','……うん、いいよ！'],['time','あいさつが、ランチになった']]]],
+ h:'ごはんの話では、ない。',w:'밥 먹었어? は「元気にしてる？」に近い、気づかいのあいさつ。食べ物が貴重だった時代の思いやりが、今も残っていると言われます。'},
+{who:'オリバー',where:'イギリス',short:1,skin:'#f5d3bd',hair:'#b5652b',sit:'文化祭の会議。あなたは提案しました。',me:['全員で、3時間のオペラをやりませんか！'],o:'Very interesting. I’ll bear it in mind.',t:'とても興味深いですね。心に留めておきます。',
+ c:[['よかった！ 衣装を40着、注文しました',0,[['b','40着。'],['b','それは……とても勇敢ですね。'],['time','勇敢も、ほめ言葉ではなかった']]],
+ ['やった、採用ですね！',4,[['b','ええと、天気の話でもしましょうか。']]],
+ ['では、いつまでに決めてもらえますか？',2,[['mad','おっしゃることは、よくわかりました。'],['mad','お茶にしましょう。'],['time','これでも、かなり怒っている']]],
+ ['ありがとう。むずかしそうなのは、どこ？',20,[['b','正直に言うと、3時間のところです。'],['me','10分にします！'],['b','それは、本当に興味深い。']]]],
+ h:'興味深くは、ない。',w:'イギリスでの調査では、I’ll bear it in mind を「もう忘れた」という意味だと受け取る人が半数を超えました。断る代わりの、礼儀正しい遠回りです。'},
+{who:'リーさん',where:'中国',short:1,skin:'#eebf98',hair:'#77727a',sit:'駅で会った、お父さん世代の知り合い。別れぎわの一言です。',me:[],o:'改天请你吃饭！',t:'また今度、ごちそうするよ！',
+ c:[['おすすめの店を12件、送りますね',0,[['b','12件。'],['time','既読のまま、3日'],['b','最近ちょっと忙しくて……']]],
+ ['ありがとう！ また会えるの、楽しみにしてる',20,[['b','こちらこそ！ 気をつけて帰ってね'],['time','翌月'],['b','今週の土曜、本当に行かない？']]],
+ ['いえいえ、割り勘にしましょう！',4,[['mad','割り勘？'],['mad','……私たち、そんなに他人だった？'],['time','遠慮したつもりが、線を引いていた']]],
+ ['いつ？ 木曜か金曜なら空いてます！',5,[['b','えーと、そうだね、また連絡する！'],['time','木曜も金曜も、過ぎた']]]],
+ h:'約束では、ない。',w:'改天请你吃饭 は、「またね」に近い別れのあいさつとして、よく使われます。日にちが出てきたら、本物の約束です。日本語の「今度ごはんでも」と、よく似ています。'},
+{who:'エマ',where:'日本に来たばかりの留学生',skin:'#8a5a3c',hair:'#1a1413',sit:'最後は、あなたのことばが訳される番です。',emma:'今夜のパーティー、来ない？ 🎉🎂',me:['行けたら行く！'],o:'Great! I’ll save you a seat! 🥳💛',t:'よかった！ 席を取っておくね！ 🥳💛',mine:1,
+ c:[['（既読にして、寝る）',0,[['time','23時40分'],['b','まだ席、取ってあるよ！ 😊'],['time','0時15分'],['b','ケーキも、取ってあるよ！ 🎂']]],
+ ['ごめん、たぶん行けない。誘ってくれてうれしかった！',20,[['b','そっか、言ってくれてありがとう！ 😊'],['b','じゃあ、明日のお昼は？ 🍜'],['me','それは、行く！']]],
+ ['（1時間後）ごめん、やっぱり行けない。行けたらって言ったよね？',0,[['mad','……言ったね'],['mad','みんなに、もうすぐ来るって話しちゃった'],['time','エマは、それきり絵文字を使わなくなった']]],
+ ['うん、行けたら行くね！',3,[['b','うん！ 待ってる！ 🥳🥳🥳'],['time','エマは、本当に待っていた']]]],
+ h:'待たせたのは、あなた。',w:'「行けたら行く」は、正しく訳せます。でも「たぶん行かない」までは、訳してくれません。わかってもらえないのは、相手のせいとは限りません。'}];
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+let n=0,sum=0,run=0,mad=0;
+const face=(q,mad)=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#fff"/>${q.short?'':`<path d="M8 24C6 6 38 6 36 24v8H8z" fill="${q.hair}"/>`}<ellipse cx="22" cy="25" rx="11" ry="12.5" fill="${q.skin}"/><path d="M10 20c4-1 9-3 12-7 3 4 8 6 12 7-1-9-5-12-12-12s-11 3-12 12z" fill="${q.hair}"/><circle cx="18" cy="26" r="1.5"/><circle cx="26" cy="26" r="1.5"/>${mad?'<path d="M14.5 21.5l5 2M29.5 21.5l-5 2" stroke="#17161c" stroke-width="1.8" stroke-linecap="round"/>':''}<path d="${mad?'M18 32.5q4-3 8 0':'M18 31q4 3 8 0'}" fill="none" stroke="#17161c" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const put=(cls,txt)=>{const e=document.createElement('div');e.className=cls;e.textContent=txt;$('log').append(e);e.scrollIntoView({block:'end',behavior:calm?'auto':'smooth'});return e};
+const show=id=>{for(const s of ['start','play','end'])$(s).hidden=s!==id;scrollTo(0,0)};
+async function turn(){const my=++run,q=Q[n];show('play');$('log').textContent='';$('ans').textContent='';$('ans').hidden=true;
+ $('face').className='';$('face').innerHTML=face(q);$('who').textContent=q.who;$('where').textContent=q.where;$('dots').textContent=`${n+1} / ${Q.length}`;
+ const s=[['sit',q.sit]];if(q.emma)s.push(['b','Wanna come to my party tonight? 🎉🎂'],['ok','AI翻訳　正確さ 100%'],['b',q.emma]);
+ for(const m of q.me){s.push(['b me',m]);if(q.mine)s.push(['ok me','AI翻訳　正確さ 100%'],['b me','I’ll come if I can!'])}
+ s.push(['b',q.o],['ok','AI翻訳　正確さ 100%'],['b',q.t]);
+ for(const [c,x] of s){if(my!==run)return;put(c,x);await wait(c.startsWith('ok')?450:750)}
+ if(my!==run)return;$('ans').hidden=false;$('ans').innerHTML='<p>どう返す？</p>';
+ q.c.map(c=>[Math.random(),c]).sort((a,b)=>a[0]-b[0]).forEach(([,c])=>{const b=document.createElement('button');b.className='c';b.textContent=c[0];b.onclick=()=>pick(c);$('ans').append(b)});
+ $('log').lastChild.scrollIntoView({block:'center'})}
+async function pick(c){const my=++run,q=Q[n];sum+=c[1];if(c[2].some(x=>x[0]==='mad'))mad++;$('ans').hidden=true;put('b me',c[0]);await wait(800);
+ for(const [k,x] of c[2]){if(my!==run)return;put(k==='me'?'b me':k==='mad'?'b mad':k,x);if(k==='mad'){$('face').innerHTML=face(q,1);$('face').className='mad'}await wait(950)}
+ if(my!==run)return;const w=put('why','');w.innerHTML='<h2></h2><p></p><div class="m"><span>わかりあえた度</span><span class="bar"><i style="width:0"></i></span></div>';
+ w.querySelector('h2').textContent=q.h;w.querySelector('p').textContent=q.w;setTimeout(()=>w.querySelector('i').style.width=c[1]*5+'%',80);
+ $('ans').hidden=false;$('ans').textContent='';const b=document.createElement('button');b.className='main';b.textContent=n<Q.length-1?'次の友だちへ':'結果を見る';
+ b.onclick=()=>{n++;n<Q.length?turn():fin()};$('ans').append(b);w.scrollIntoView({block:'end',behavior:calm?'auto':'smooth'});setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:calm?'auto':'smooth'}),60)}
+function fin(){run++;show('end');$('pc').textContent=sum+'%';$('pb').style.width='0';setTimeout(()=>$('pb').style.width=sum+'%',80);
+ $('angry').textContent=mad?`怒らせた友だち　${mad}人`:'';$('angry').hidden=!mad;
+ $('last').textContent=sum<100?`残りの${100-sum}%は、人が学ぶところ。`:'ぜんぶ、わかりあえた。';
+ $('sub').textContent=sum<100?'翻訳は、いちども間違えませんでした。':'次は、翻訳なしで話してみませんか。'}
+const begin=()=>{n=0;sum=0;mad=0;turn()};$('go').onclick=begin;$('re').onclick=begin;
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({n,sum,mad,on:!$('play').hidden}));
+const boot=d=>{if(d&&d.on&&d.n<Q.length){n=d.n;sum=d.sum;mad=d.mad||0;turn()}};hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
